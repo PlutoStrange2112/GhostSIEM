@@ -1,0 +1,235 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gt-black);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gt-ghost-glow) 0%, transparent 70%);
+  width: calc(200px + var(--i, 0) * 80px);
+  height: calc(200px + var(--i, 0) * 80px);
+  top: calc(var(--i, 0) * 15%);
+  left: calc(var(--i, 0) * 18% - 10%);
+  opacity: 0.35;
+  filter: blur(40px);
+  animation: float calc(8s + var(--i, 0) * 2s) ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-20px) scale(1.05); }
+}
+
+.card {
+  position: relative;
+  background: var(--gt-surface);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius-lg);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--gt-shadow), 0 0 60px var(--gt-ghost-glow);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logoWrap {
+  width: 72px;
+  height: 72px;
+  background: var(--gt-ghost-glow);
+  border: 1px solid var(--gt-ghost-dim);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: var(--gt-shadow-glow);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--gt-ghost);
+  letter-spacing: 0.2em;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--gt-text-dim);
+  margin-bottom: 8px;
+}
+
+.tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--gt-text-ghost);
+  letter-spacing: 0.05em;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.error {
+  background: #ff3b5c18;
+  border: 1px solid #ff3b5c44;
+  border-radius: var(--gt-radius-sm);
+  padding: 10px 12px;
+  color: var(--gt-critical);
+  font-size: 13px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gt-text-dim);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.input {
+  background: var(--gt-dark);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius);
+  padding: 10px 14px;
+  color: var(--gt-text);
+  font-size: 14px;
+  font-family: var(--gt-font-sans);
+  width: 100%;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+
+.input::placeholder { color: var(--gt-text-ghost); }
+
+.input:focus {
+  border-color: var(--gt-ghost-dim);
+  box-shadow: 0 0 0 3px var(--gt-ghost-glow);
+}
+
+.input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.passwordWrap {
+  position: relative;
+}
+
+.passwordWrap .input {
+  padding-right: 42px;
+}
+
+.eyeBtn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--gt-text-ghost);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.eyeBtn:hover { color: var(--gt-text); }
+
+.btn {
+  background: var(--gt-ghost);
+  color: #fff;
+  border: none;
+  border-radius: var(--gt-radius);
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--gt-phantom);
+  box-shadow: var(--gt-shadow-glow);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--gt-text-ghost);
+  margin-top: 24px;
+  letter-spacing: 0.05em;
+}
+
+.success {
+  background: #34d39918;
+  border: 1px solid #34d39944;
+  border-radius: var(--gt-radius-sm);
+  padding: 10px 12px;
+  color: var(--gt-low);
+  font-size: 13px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.toggleText {
+  text-align: center;
+  font-size: 13px;
+  color: var(--gt-text-ghost);
+  margin-top: -4px;
+}
+
+.toggleLink {
+  background: none;
+  border: none;
+  color: var(--gt-ghost);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.15s;
+}
+
+.toggleLink:hover { color: var(--gt-phantom); }

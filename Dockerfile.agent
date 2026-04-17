@@ -1,0 +1,22 @@
+FROM golang:1.24-alpine3.22 AS builder
+RUN apk add --no-cache git ca-certificates
+
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
+    -trimpath \
+    -ldflags="-w -s" \
+    -o /bin/gosiem-agent ./cmd/agent
+
+FROM alpine:3.21
+RUN apk add --no-cache ca-certificates libcap && \
+    addgroup -S ghost && adduser -S ghost -G ghost
+
+COPY --from=builder /bin/gosiem-agent /usr/local/bin/gosiem-agent
+RUN setcap cap_net_raw,cap_net_admin+eip /usr/local/bin/gosiem-agent
+
+USER ghost
+ENTRYPOINT ["/usr/local/bin/gosiem-agent"]

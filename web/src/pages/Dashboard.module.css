@@ -1,0 +1,81 @@
+.page { display: flex; flex-direction: column; gap: 24px; }
+
+.header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
+
+.title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 22px; font-weight: 800; color: var(--gt-text);
+}
+
+.subtitle { font-size: 13px; color: var(--gt-text-ghost); margin-top: 4px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+
+.statCard {
+  background: var(--gt-surface);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius-lg);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.15s;
+}
+.statCard:hover { border-color: var(--gt-border-glow); }
+
+.statIcon {
+  width: 44px; height: 44px;
+  border-radius: var(--gt-radius);
+  background: var(--gt-ghost-glow);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.statValue { font-size: 26px; font-weight: 800; color: var(--gt-text); line-height: 1; }
+.statLabel { font-size: 12px; color: var(--gt-text-ghost); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.statSub   { font-size: 11px; color: var(--gt-text-ghost); margin-top: 2px; }
+
+.charts { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+
+.card {
+  background: var(--gt-surface);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius-lg);
+  padding: 20px;
+}
+
+.cardTitle {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: var(--gt-text-dim);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: 16px;
+}
+
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+.table th {
+  text-align: left; padding: 8px 10px;
+  font-size: 11px; font-weight: 600; color: var(--gt-text-ghost);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--gt-border);
+}
+
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--gt-border);
+  color: var(--gt-text);
+}
+
+.table tr:last-child td { border-bottom: none; }
+.table tr:hover td { background: var(--gt-surface-2); }
+
+.status { color: var(--gt-text-dim); text-transform: capitalize; }
+
+.empty {
+  text-align: center; padding: 40px;
+  color: var(--gt-text-ghost); font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .charts { grid-template-columns: 1fr; }
+}

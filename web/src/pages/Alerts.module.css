@@ -1,0 +1,101 @@
+.errorBanner {
+  background: #ff3b5c14;
+  border: 1px solid #ff3b5c44;
+  border-radius: var(--gt-radius);
+  padding: 12px 16px;
+  color: var(--gt-critical);
+  font-size: 13px;
+}
+
+.expandBtn {
+  background: none;
+  border: none;
+  color: var(--gt-text-ghost);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+.expandBtn:hover { color: var(--gt-ghost); }
+
+.expandedRow td { background: var(--gt-surface-2) !important; }
+
+.detailRow td { padding: 0 !important; border-bottom: 1px solid var(--gt-border); }
+
+.detail {
+  padding: 16px 20px;
+  background: var(--gt-void);
+  border-top: 1px solid var(--gt-border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.detailLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gt-text-ghost);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.detailValue {
+  font-size: 13px;
+  color: var(--gt-text-dim);
+  word-break: break-all;
+}
+
+.eventIds { display: flex; flex-direction: column; gap: 6px; }
+
+.tagList { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.tag {
+  background: var(--gt-ghost-glow);
+  border: 1px solid var(--gt-ghost-dim);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-family: var(--gt-font-mono);
+  color: var(--gt-ghost);
+}
+
+.statusSelect {
+  background: var(--gt-surface);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius-sm);
+  color: var(--gt-text);
+  font-size: 11px;
+  padding: 4px 8px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.statusSelect:focus { border-color: var(--gt-ghost-dim); }
+
+.pagination {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 4px 0;
+}
+
+.pageBtn {
+  background: var(--gt-surface);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius-sm);
+  color: var(--gt-text);
+  font-size: 12px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.pageBtn:hover:not(:disabled) { border-color: var(--gt-ghost-dim); color: var(--gt-ghost); }
+.pageBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.pageInfo { font-size: 12px; color: var(--gt-text-ghost); }

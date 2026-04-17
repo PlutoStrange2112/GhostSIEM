@@ -1,0 +1,114 @@
+/* GhostTech GOSIEM — Spectral Dark Theme */
+:root {
+  /* Core palette */
+  --gt-black:       #0a0a0f;
+  --gt-void:        #0d0d14;
+  --gt-dark:        #12121c;
+  --gt-surface:     #181824;
+  --gt-surface-2:   #1e1e2e;
+  --gt-border:      #2a2a3e;
+  --gt-border-glow: #4040ff33;
+
+  /* Ghost accent — spectral electric blue/violet */
+  --gt-ghost:       #6e72fc;
+  --gt-ghost-dim:   #4246c8;
+  --gt-ghost-glow:  #6e72fc44;
+  --gt-phantom:     #a78bfa;
+  --gt-ethereal:    #38bdf8;
+
+  /* Severity colors */
+  --gt-critical:    #ff3b5c;
+  --gt-high:        #ff6b35;
+  --gt-medium:      #fbbf24;
+  --gt-low:         #34d399;
+  --gt-info:        #60a5fa;
+
+  /* Text */
+  --gt-text:        #e2e8f0;
+  --gt-text-dim:    #94a3b8;
+  --gt-text-ghost:  #64748b;
+
+  /* Status */
+  --gt-online:  #34d399;
+  --gt-offline: #64748b;
+  --gt-warn:    #fbbf24;
+  --gt-error:   #ff3b5c;
+
+  /* Typography */
+  --gt-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --gt-font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Spacing / radii */
+  --gt-radius-sm: 4px;
+  --gt-radius:    8px;
+  --gt-radius-lg: 12px;
+
+  /* Shadows */
+  --gt-shadow:      0 4px 24px rgba(0, 0, 0, 0.5);
+  --gt-shadow-glow: 0 0 20px var(--gt-ghost-glow);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--gt-black);
+  color: var(--gt-text);
+  font-family: var(--gt-font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--gt-surface); }
+::-webkit-scrollbar-thumb { background: var(--gt-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gt-ghost-dim); }
+
+/* Selection */
+::selection {
+  background: var(--gt-ghost-glow);
+  color: var(--gt-text);
+}
+
+/* Ghost glow effect for important elements */
+.ghost-glow {
+  box-shadow: var(--gt-shadow-glow), var(--gt-shadow);
+}
+
+/* Severity badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-critical { background: #ff3b5c22; color: var(--gt-critical); border: 1px solid #ff3b5c44; }
+.badge-high     { background: #ff6b3522; color: var(--gt-high);     border: 1px solid #ff6b3544; }
+.badge-medium   { background: #fbbf2422; color: var(--gt-medium);   border: 1px solid #fbbf2444; }
+.badge-low      { background: #34d39922; color: var(--gt-low);      border: 1px solid #34d39944; }
+.badge-info     { background: #60a5fa22; color: var(--gt-info);     border: 1px solid #60a5fa44; }
+
+/* Card */
+.card {
+  background: var(--gt-surface);
+  border: 1px solid var(--gt-border);
+  border-radius: var(--gt-radius-lg);
+  padding: 20px;
+}
+.card:hover {
+  border-color: var(--gt-border-glow);
+}

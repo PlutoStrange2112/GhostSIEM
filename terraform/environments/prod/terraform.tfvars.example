@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in real values
+# DO NOT commit terraform.tfvars to version control
+
+project_id = "your-gcp-project-id"
+region     = "us-east1"
+
+master_authorized_cidr_blocks = [
+  { cidr_block = "YOUR_OFFICE_IP/32", display_name = "office" }
+]
+
+# These should come from a secrets manager, not be hardcoded here
+db_password    = "CHANGE_ME_USE_STRONG_PASSWORD"
+jwt_secret     = "CHANGE_ME_MUST_BE_AT_LEAST_32_CHARACTERS_LONG"
+redis_password = "CHANGE_ME_USE_STRONG_PASSWORD"
